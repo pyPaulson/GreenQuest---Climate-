@@ -20,6 +20,8 @@ export default async function RegisterPage({
       <AuthHeroPanel
         heading="Empowering sustainable action across Ghana."
         description="Join the national initiative bridging digital simulation with real-world climate impact."
+        imageSrc="/forest.png"
+        imageAlt="Aerial view of a dense green forest and winding river"
       />
 
       <div className="flex flex-col items-center justify-center px-6 py-16">

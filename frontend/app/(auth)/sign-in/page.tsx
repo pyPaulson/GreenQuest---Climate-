@@ -14,15 +14,18 @@ export default function SignInPage() {
       <AuthHeroPanel
         heading="Empowering sustainable action across Ghana."
         description="Join the movement bridging high-fidelity climate simulation with real-world impact."
+        imageSrc="/images/Left%20Split_%20Image%20Panel.png"
+        imageAlt="Aerial view of a green Ghanaian landscape at sunrise"
+        showWordmark={false}
       />
 
       <div className="flex flex-col items-center justify-center px-6 py-16">
         <div className="w-full max-w-sm">
           <Link
             href="/"
-            className="mb-8 flex items-center gap-2 text-lg font-semibold text-brand-forest lg:hidden"
+            className="mb-8 flex items-center gap-1.5 text-sm font-semibold text-brand-forest"
           >
-            <Leaf className="size-5 text-brand-green" />
+            <Leaf className="size-4 fill-brand-green text-brand-green" />
             GreenQuest
           </Link>
 

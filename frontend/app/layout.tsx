@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white text-brand-forest">
+      <body className="flex min-h-full flex-col bg-brand-cream text-brand-forest">
         {children}
         <Toaster position="top-center" />
       </body>

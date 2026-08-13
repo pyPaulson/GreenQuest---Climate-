@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -63,6 +64,8 @@ const registerSchema = z.object({
 type RegisterValues = z.infer<typeof registerSchema>;
 
 export function RegisterForm({ defaultRole }: { defaultRole?: string }) {
+  const router = useRouter();
+
   const role =
     defaultRole && roles.some((r) => r.value === defaultRole)
       ? (defaultRole as RegisterValues["role"])
@@ -82,6 +85,7 @@ export function RegisterForm({ defaultRole }: { defaultRole?: string }) {
 
   function onSubmit() {
     toast.success("Welcome to GreenQuest! Check your email to verify your account.");
+    router.replace("/sign-in");
   }
 
   return (

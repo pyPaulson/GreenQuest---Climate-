@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageReveal } from "@/components/page-reveal";
 import {
   ArrowRight,
   Bolt,
@@ -59,7 +60,8 @@ const paths = [
 
 export default function ClimateTownPage() {
   return (
-    <section className="bg-brand-cream px-5 py-12 sm:px-6 sm:py-16 lg:py-14">
+    <PageReveal>
+      <section className="bg-brand-cream px-5 py-12 sm:px-6 sm:py-16 lg:py-14">
       <div className="mx-auto w-full max-w-5xl">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-semibold tracking-tight text-brand-forest sm:text-4xl">
@@ -137,6 +139,7 @@ export default function ClimateTownPage() {
           })}
         </div>
       </div>
-    </section>
+      </section>
+    </PageReveal>
   );
 }

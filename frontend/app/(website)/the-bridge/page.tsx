@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageReveal } from "@/components/page-reveal";
 import {
   ArrowRight,
   Banknote,
@@ -22,7 +23,8 @@ import { impactMetrics, challenges } from "@/mock/data";
 
 export default function TheBridgePage() {
   return (
-    <div className="bg-brand-cream text-brand-forest">
+    <PageReveal>
+      <div className="bg-brand-cream text-brand-forest">
       <section className="px-5 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 lg:pb-24">
         <div className="mx-auto w-full max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
@@ -197,6 +199,7 @@ export default function TheBridgePage() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </PageReveal>
   );
 }
