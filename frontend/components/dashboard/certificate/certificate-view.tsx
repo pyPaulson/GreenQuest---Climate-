@@ -2,7 +2,7 @@ import { Leaf, ShieldCheck, Medal } from "lucide-react";
 
 export function CertificateView() {
   return (
-    <div className="mx-auto w-full max-w-4xl bg-white rounded-xl shadow-lg border border-gray-200 p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+    <div className="certificate-sheet relative mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-gray-200 bg-white p-8 shadow-lg sm:p-12 lg:p-16">
       {/* Decorative borders */}
       <div className="absolute top-6 left-6 right-6 bottom-6 border-[0.5px] border-brand-forest/20 rounded pointer-events-none" />
       <div className="absolute top-8 left-8 right-8 bottom-8 border-[0.5px] border-brand-forest/10 rounded pointer-events-none" />

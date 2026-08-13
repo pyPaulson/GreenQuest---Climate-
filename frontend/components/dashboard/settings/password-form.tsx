@@ -1,8 +1,32 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Eye, EyeOff } from "lucide-react";
+
+function PasswordInput({ id, defaultValue }: { id: string; defaultValue?: string }) {
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <div className="relative">
+      <Input
+        id={id}
+        type={showPassword ? "text" : "password"}
+        defaultValue={defaultValue}
+        className="h-11 pr-10"
+      />
+      <button
+        type="button"
+        onClick={() => setShowPassword(!showPassword)}
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint rounded-sm"
+      >
+        {showPassword ? <EyeOff className="size-4.5" /> : <Eye className="size-4.5" />}
+      </button>
+    </div>
+  );
+}
 
 export function PasswordForm() {
   return (
@@ -13,17 +37,17 @@ export function PasswordForm() {
 
       <div className="space-y-2">
         <Label htmlFor="currentPassword">Current Password</Label>
-        <Input id="currentPassword" type="password" defaultValue="********" className="h-11" />
+        <PasswordInput id="currentPassword" defaultValue="********" />
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="newPassword">New Password</Label>
-          <Input id="newPassword" type="password" className="h-11" />
+          <PasswordInput id="newPassword" />
         </div>
         <div className="space-y-2">
           <Label htmlFor="confirmPassword">Confirm Password</Label>
-          <Input id="confirmPassword" type="password" className="h-11" />
+          <PasswordInput id="confirmPassword" />
         </div>
       </div>
 

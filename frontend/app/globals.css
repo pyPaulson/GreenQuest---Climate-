@@ -167,6 +167,14 @@
     min-height: 265mm !important;
     max-width: none !important;
     margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .certificate-print-page {
+    width: 100% !important;
+    max-width: none !important;
   }
 }

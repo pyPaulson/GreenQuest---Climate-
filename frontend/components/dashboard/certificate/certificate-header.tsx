@@ -1,10 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft, Printer, Share2, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { usePrint } from "@/hooks/use-print";
 
 export function CertificateHeader() {
+  const printCertificate = usePrint();
+
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
+    <div className="certificate-actions mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <Link
           href="/dashboard/profile"
@@ -19,7 +24,12 @@ export function CertificateHeader() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button variant="outline" className="h-9 px-4 text-gray-700 bg-white hover:bg-gray-50">
+        <Button
+          type="button"
+          variant="outline"
+          className="h-9 bg-white px-4 text-gray-700 hover:bg-gray-50"
+          onClick={printCertificate}
+        >
           <Printer className="size-4 mr-2" />
           Print
         </Button>

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Impact Certificate — GreenQuest" }
 export default function CertificatePage() {
   return (
     <DashboardShell>
-      <div className="flex flex-col w-full max-w-5xl">
+      <div className="certificate-print-page flex w-full max-w-5xl flex-col">
         <CertificateHeader />
         <CertificateView />
       </div>

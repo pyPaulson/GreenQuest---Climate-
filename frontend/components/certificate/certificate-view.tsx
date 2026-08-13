@@ -3,11 +3,10 @@
 import { Download, Leaf, Link2, Medal, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { usePrint } from "@/hooks/use-print";
 
 export function CertificateView() {
-  function printCertificate() {
-    window.print();
-  }
+  const printCertificate = usePrint();
 
   function shareOnLinkedIn() {
     const url = encodeURIComponent(window.location.href);
