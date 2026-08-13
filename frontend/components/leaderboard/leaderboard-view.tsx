@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { LeaderboardPodium } from "@/components/leaderboard/leaderboard-podium";
-import { RankingsTable } from "@/components/leaderboard/rankings-table";
+import { RankingsTable } from "@/components/tables/rankings-table";
 import { ComingSoonPanel } from "@/components/leaderboard/coming-soon-panel";
 
 const tabs = ["Individual", "Teams", "Region", "Institution"] as const;

@@ -2,25 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Factory, Filter, Leaf, Search, Trees } from "lucide-react";
+import { ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Filter, Leaf, Search } from "lucide-react";
 import { flexRender } from "@tanstack/react-table";
-import { getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useLegacyTable, type LegacyColumnDef as ColumnDef } from "@tanstack/react-table/legacy";
+import { getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useLegacyTable } from "@tanstack/react-table/legacy";
 import type { SortingState, ColumnFiltersState } from "@tanstack/table-core";
+import { rankingColumns, type Champion } from "@/components/tables/rankings-columns";
 
-type Champion = { rank: number; name: string; institution: string; badge: "forest" | "leaf" | "industry"; points: number; trend: "up" | "down" | "same"; image: string };
 const names = ["Abena Serwaa", "Emmanuel Appiah", "Ibrahim Sulemana", "Grace Ofori", "David Odoi", "Nana Adwoa", "Kojo Asante", "Akosua Boateng", "Daniel Tetteh", "Efua Owusu", "Joseph Addo", "Adjoa Frimpong", "Samuel Quaye", "Mavis Agyeman", "Kwabena Sarpong", "Linda Nartey", "Felix Mensimah", "Gifty Danso", "Michael Lartey", "Priscilla Amoako", "Yaw Bediako", "Beatrice Koomson", "Isaac Arthur", "Dorcas Nortey"];
 const institutions = ["Volta Sustainers", "Cape Coast Green", "Tamale Solar Initiative", "Sunyani Eco", "Tema Industrial", "Accra Climate Lab"];
 const avatars = ["/avatars/avatar-a.jpg", "/avatars/avatar-b.jpg", "/avatars/avatar-c.jpg"];
 const champions: Champion[] = names.map((name, index) => ({ rank: index + 4, name, institution: institutions[index % institutions.length], badge: (["forest", "leaf", "industry"] as const)[index % 3], points: 10850 - index * 245, trend: (["up", "same", "down"] as const)[index % 3], image: avatars[index % avatars.length] }));
-
-const columns: ColumnDef<Champion>[] = [
-  { accessorKey: "rank", header: "Rank", cell: info => <span className="font-mono text-xs">{String(info.getValue<number>()).padStart(2, "0")}</span> },
-  { accessorKey: "name", header: "Champion", cell: info => { const row=info.row.original; return <div className="flex items-center gap-3"><span className="relative size-9 shrink-0 overflow-hidden rounded-full bg-brand-cream ring-1 ring-brand-forest/10"><Image src={row.image} alt="" fill sizes="108px" className="object-cover" /></span><span className="font-medium">{row.name}</span></div>; } },
-  { accessorKey: "institution", header: "Institution / Region" },
-  { accessorKey: "badge", header: "Badge", enableSorting: false, cell: info => { const Badge=info.getValue()==="forest"?Trees:info.getValue()==="industry"?Factory:Leaf; return <Badge className="size-5 text-brand-green"/>; } },
-  { accessorKey: "points", header: "Points", cell: info => <span className="font-mono text-xs font-medium">{info.getValue<number>().toLocaleString()}</span> },
-  { accessorKey: "trend", header: "Trend", enableSorting: false, cell: info => info.getValue()==="up"?<ArrowUp className="size-5 text-emerald-600"/>:info.getValue()==="down"?<ArrowDown className="size-5 text-red-500"/>:null },
-];
 
 export function RankingsTable() {
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -30,7 +21,7 @@ export function RankingsTable() {
   // TanStack v9 exposes the stable v8-style row-model adapter as useLegacyTable.
   const table = useLegacyTable({
     data: champions,
-    columns,
+    columns: rankingColumns,
     state: { sorting, globalFilter, columnFilters },
     onSortingChange: setSorting,
     onGlobalFilterChange: setGlobalFilter,
