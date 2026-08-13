@@ -7,7 +7,7 @@ export function VerificationCard({
   coordinates?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-black/10 bg-white p-6">
+    <div className="rounded-xl border border-brand-forest/10 bg-[#f9f8f4] p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <MapPin className="size-4 text-orange-600" />

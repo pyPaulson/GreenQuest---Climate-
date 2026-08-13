@@ -36,7 +36,15 @@ export function CitizensLeaderboard() {
           ))}
           <li className="mt-2 grid grid-cols-[1.5rem_2.25rem_1fr] items-center gap-3 rounded-lg border border-brand-green/20 bg-brand-mint-soft/60 px-2 py-3 shadow-[inset_3px_0_0_var(--brand-green)]">
             <span className="text-sm font-semibold">42</span>
-            <span className="grid size-9 place-items-center rounded-full bg-brand-green text-xs font-semibold text-white ring-1 ring-brand-green">KM</span>
+            <span className="relative size-9 overflow-hidden rounded-full bg-brand-cream ring-1 ring-brand-green">
+              <Image
+                src="/avatars/avatar-a.jpg"
+                alt="Kofi Mensah"
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
+            </span>
             <div>
               <p className="text-sm font-semibold">Kofi Mensah (You)</p>
               <p className="font-mono text-[0.65rem] text-brand-green">4,500 pts</p>

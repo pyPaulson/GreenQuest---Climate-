@@ -81,7 +81,7 @@ export function SubmitEvidenceForm() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="rounded-2xl border border-black/10 bg-white p-8"
+        className="rounded-xl border border-brand-forest/10 bg-[#f9f8f4] p-6 shadow-sm sm:p-8"
       >
         <div className="flex flex-col gap-6">
           <FormField
@@ -94,7 +94,7 @@ export function SubmitEvidenceForm() {
                 </FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
-                    <SelectTrigger className="h-11 w-full bg-brand-cream/60">
+                    <SelectTrigger className="h-11 w-full bg-brand-cream">
                       <SelectValue placeholder="Select the type of action you completed..." />
                     </SelectTrigger>
                   </FormControl>
@@ -128,7 +128,7 @@ export function SubmitEvidenceForm() {
                 <FormControl>
                   <Textarea
                     placeholder="Briefly describe what you did, who was involved, and the immediate outcome..."
-                    className="min-h-28 bg-brand-cream/60"
+                    className="min-h-32 bg-brand-cream p-4"
                     maxLength={500}
                     {...field}
                   />
@@ -161,7 +161,7 @@ export function SubmitEvidenceForm() {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       className={cn(
-                        "flex w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-black/15 bg-brand-cream/60 px-6 py-10 text-center transition-colors hover:border-brand-green/50"
+                        "flex min-h-64 w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-brand-forest/25 bg-brand-cream/60 px-6 py-10 text-center transition-colors hover:border-brand-green/60 hover:bg-brand-mint-soft/20"
                       )}
                     >
                       <span className="flex size-12 items-center justify-center rounded-full bg-brand-mint-soft text-brand-green">
@@ -207,7 +207,7 @@ export function SubmitEvidenceForm() {
           </button>
           <Button
             type="submit"
-            className="h-10 gap-1.5 rounded-lg bg-brand-forest px-5 text-white hover:bg-brand-green"
+            className="h-11 gap-1.5 rounded-lg bg-brand-green px-6 text-white hover:bg-brand-forest"
           >
             Submit Quest
             <span aria-hidden="true">▷</span>

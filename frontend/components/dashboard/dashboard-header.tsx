@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Bell, Leaf, Menu, Search } from "lucide-react";
 
 export function DashboardHeader() {
@@ -29,8 +30,14 @@ export function DashboardHeader() {
             <Bell className="size-5" />
             <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-[#c46d32] ring-2 ring-brand-cream" />
           </button>
-          <div className="grid size-10 place-items-center rounded-full bg-brand-green text-sm font-semibold text-white ring-2 ring-white">
-            KM
+          <div className="relative size-10 overflow-hidden rounded-full bg-brand-cream ring-2 ring-white">
+            <Image
+              src="/avatars/avatar-a.jpg"
+              alt="Kofi Mensah"
+              fill
+              sizes="40px"
+              className="object-cover"
+            />
           </div>
           <button
             type="button"

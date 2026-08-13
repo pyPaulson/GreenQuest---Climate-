@@ -8,9 +8,9 @@ export function PageReveal({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       className="min-h-full bg-brand-cream"
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      initial={reduceMotion ? false : { opacity: 0.72, scale: 0.995 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
